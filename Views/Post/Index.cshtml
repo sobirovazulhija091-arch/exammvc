@@ -1,0 +1,48 @@
+<body>
+    <h2>Posts</h2>
+
+    <a asp-action="Create" class="btn-create">+ Create New Post</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Create At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>@post.Id</td>
+                <td>@post.Title</td>
+                <td>@post.Description</td>
+                <td>@post.CreateAt</td>
+                <td class="action-links">
+                    <a asp-action="GetById" asp-route-id="@post.Id" class="details-link">Details</a>
+
+                    <a asp-action="Update" asp-route-id="@post.Id" class="edit-link">Edit</a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@post.Id"
+                          method="post"
+                          style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit"
+                                class="delete-btn"
+                                onclick="return confirm('Delete this post?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+</body>
+</html>
